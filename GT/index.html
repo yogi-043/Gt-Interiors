@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GT Interiors – Premium Interior Design, Coimbatore</title>
+<script async
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: rgba(201,168,76,0.12);
+  --dark: #0A0906;
+  --dark2: #141210;
+  --dark3: #1E1B17;
+  --dark4: #252117;
+  --cream: #F7F2EA;
+  --cream2: #EDE7D9;
+  --cream3: #E5DDD0;
+  --text: #282420;
+  --muted: #8A8278;
+  --white: #FFFDF9;
+  --green: #25D366;
+  --red: #E53935;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* ── CUSTOM CURSOR ── */
+.cursor-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  position: fixed; z-index: 99999;
+  pointer-events: none;
+  transition: transform 0.1s ease;
+  top: 0; left: 0;
+  transform: translate(-50%,-50%);
+}
+.cursor-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.5);
+  position: fixed; z-index: 99998;
+  pointer-events: none;
+  transition: transform 0.18s ease, width 0.3s, height 0.3s;
+  top: 0; left: 0;
+  transform: translate(-50%,-50%);
+}
+.cursor-ring.expand { width: 56px; height: 56px; border-color: var(--gold); }
+@media(hover:none){.cursor-dot,.cursor-ring{display:none;}}
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--dark);
+  z-index: 100000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1.5rem;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700;
+  color: var(--gold); letter-spacing: 2px;
+}
+.loader-logo span { color: rgba(255,255,255,0.5); font-weight: 400; }
+.loader-bar-wrap {
+  width: 180px; height: 1px;
+  background: rgba(255,255,255,0.08);
+  position: relative; overflow: hidden;
+}
+.loader-bar {
+  position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loaderSweep 1.2s ease forwards;
+}
+@keyframes loaderSweep { to { left: 100%; } }
+
+/* ── SCROLL PROGRESS ── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; z-index: 1001;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 0%;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+@media(hover:none){body{cursor:auto;}}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(10,9,6,0.9);
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  transition: all 0.4s;
+}
+nav.scrolled {
+  height: 60px;
+  background: rgba(10,9,6,0.98);
+  border-bottom-color: rgba(201,168,76,0.25);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--gold); cursor: pointer; letter-spacing: 1px;
+}
+.nav-logo span { color: rgba(255,255,255,0.6); font-weight: 300; }
+.nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: color 0.3s; cursor: pointer; position: relative;
+}
+.nav-links a::after {
+  content:''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--dark) !important;
+  padding: 0.55rem 1.5rem; font-weight: 600 !important;
+  letter-spacing: 1px;
+  transition: background 0.3s, transform 0.2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); transition: all 0.3s; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--dark);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 50% at 15% 90%, rgba(201,168,76,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 10%, rgba(201,168,76,0.03) 0%, transparent 60%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: linear-gradient(to right, transparent 0%, black 15%, black 80%, transparent 100%);
+}
+/* Floating orbs */
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); pointer-events: none;
+}
+.orb1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  top: -100px; right: 15%;
+  animation: orbFloat1 12s ease-in-out infinite;
+}
+.orb2 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+  bottom: 10%; left: 30%;
+  animation: orbFloat2 16s ease-in-out infinite;
+}
+@keyframes orbFloat1 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(-30px,40px);} }
+@keyframes orbFloat2 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(20px,-30px);} }
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 100px 5% 0;
+  max-width: 680px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.9s ease both;
+}
+.hero-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+.hero-eyebrow span {
+  color: var(--gold); font-size: 0.72rem;
+  font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 7.5vw, 5.8rem);
+  font-weight: 900;
+  line-height: 1.02;
+  color: var(--white);
+  margin-bottom: 1.8rem;
+  animation: fadeUp 0.9s 0.12s ease both;
+  letter-spacing: -0.5px;
+}
+.hero-title em {
+  color: var(--gold); font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400; font-size: 1.05em;
+}
+.hero-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  font-size: 1.25rem;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  max-width: 480px;
+  animation: fadeUp 0.9s 0.22s ease both;
+  letter-spacing: 0.2px;
+}
+.hero-btns {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  animation: fadeUp 0.9s 0.32s ease both;
+}
+.btn-primary {
+  background: var(--gold); color: var(--dark);
+  padding: 1rem 2.2rem; border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%) skewX(-15deg);
+  transition: transform 0.4s;
+}
+.btn-primary:hover::before { transform: translateX(110%) skewX(-15deg); }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,168,76,0.3); }
+.btn-outline {
+  background: transparent; color: rgba(255,255,255,0.8);
+  padding: 1rem 2.2rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+/* Hero right visual strip */
+.hero-visual-strip {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 38%;
+  display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 3px;
+  opacity: 0; animation: fadeLeft 1s 0.5s ease both;
+}
+@media(max-width:900px){.hero-visual-strip{display:none;}}
+.hero-strip-item {
+  position: relative; overflow: hidden;
+  background: var(--dark3);
+}
+.hero-strip-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.hero-strip-item:hover img { transform: scale(1.05); }
+.hero-strip-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to left, transparent 60%, rgba(10,9,6,0.8) 100%);
+}
+
+/* Hero stats */
+.hero-stats {
+  position: absolute; left: 5%; bottom: 8%;
+  display: flex; gap: 3rem;
+  animation: fadeUp 0.9s 0.5s ease both;
+}
+.stat { position: relative; }
+.stat::after {
+  content:''; position: absolute; right: -1.5rem; top: 0; bottom: 0;
+  width: 1px; background: rgba(255,255,255,0.08);
+}
+.stat:last-child::after { display: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 900;
+  color: var(--white); line-height: 1;
+}
+.stat-num span { color: var(--gold); }
+.stat-label { color: rgba(255,255,255,0.35); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 0.3rem; }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; right: 40%;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  color: rgba(255,255,255,0.25); font-size: 0.62rem;
+  letter-spacing: 3px; text-transform: uppercase;
+}
+.hero-scroll::after {
+  content:''; width: 1px; height: 45px;
+  background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+  animation: scrollDown 1.8s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0%,100%{height:45px;opacity:1;} 50%{height:20px;opacity:0.4;}
+}
+
+/* ── MARQUEE BAND ── */
+.marquee-band {
+  background: var(--gold); padding: 0.9rem 0;
+  overflow: hidden; white-space: nowrap;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.marquee-inner {
+  display: inline-flex; gap: 0; animation: marqueeScroll 30s linear infinite;
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 1.2rem;
+  padding: 0 2.5rem;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--dark);
+}
+.marquee-item .dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(0,0,0,0.3); flex-shrink: 0; }
+@keyframes marqueeScroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* ── SECTION COMMON ── */
+section { padding: 7rem 5%; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem;
+}
+.section-eyebrow::before { content:''; width: 30px; height: 1px; background: var(--gold); }
+.section-eyebrow span { color: var(--gold); font-size: 0.7rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700; color: var(--dark);
+  line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.5px;
+}
+.section-title.light { color: var(--white); }
+.section-title em {
+  color: var(--gold); font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08em; font-weight: 400;
+}
+.section-sub { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 520px; }
+
+/* ── SERVICES ── */
+#services { background: var(--dark2); padding-bottom: 0; }
+.services-header { margin-bottom: 4rem; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(201,168,76,0.12);
+}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.services-grid{grid-template-columns:1fr;}}
+.service-card {
+  background: var(--dark3);
+  padding: 2.8rem 2.5rem;
+  cursor: pointer; transition: all 0.4s;
+  position: relative; overflow: hidden;
+  group: true;
+}
+.service-card::before {
+  content:''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+.service-card::after {
+  content:''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 30% 70%, rgba(201,168,76,0.05) 0%, transparent 100%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover::after { opacity: 1; }
+.service-card:hover { background: var(--dark4); transform: translateY(-4px); }
+.service-icon-wrap {
+  width: 58px; height: 58px; margin-bottom: 1.8rem;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.4s;
+}
+.service-card:hover .service-icon-wrap {
+  background: rgba(201,168,76,0.15);
+  border-color: rgba(201,168,76,0.4);
+}
+.service-icon-wrap svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.service-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem; color: var(--white);
+  margin-bottom: 0.8rem; letter-spacing: 0.2px;
+}
+.service-desc { color: rgba(255,255,255,0.42); font-size: 0.87rem; line-height: 1.75; }
+.service-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  color: var(--gold); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-top: 1.5rem; opacity: 0; transform: translateY(6px);
+  transition: all 0.3s; cursor: pointer;
+}
+.service-link svg { width: 14px; height: 14px; transition: transform 0.3s; }
+.service-card:hover .service-link { opacity: 1; transform: translateY(0); }
+.service-card:hover .service-link svg { transform: translateX(4px); }
+
+/* ── PROCESS ── */
+#process { background: var(--cream); }
+.process-header { text-align: center; margin-bottom: 5rem; }
+.process-header .section-sub { margin: 0 auto; }
+.process-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; position: relative;
+}
+@media(max-width:900px){.process-steps{grid-template-columns:repeat(2,1fr);gap:1px;background:var(--cream3);}}
+@media(max-width:500px){.process-steps{grid-template-columns:1fr;}}
+.process-steps::before {
+  content:''; position: absolute;
+  top: 40px; left: calc(12.5% + 28px); right: calc(12.5% + 28px);
+  height: 1px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  opacity: 0.35;
+}
+@media(max-width:900px){.process-steps::before{display:none;}}
+.process-step {
+  padding: 0 2.5rem 2.5rem;
+  position: relative; text-align: center;
+  background: var(--cream);
+}
+.process-num-wrap {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1.5px solid rgba(201,168,76,0.4);
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 2rem; position: relative; z-index: 1;
+  transition: all 0.4s;
+}
+.process-step:hover .process-num-wrap {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  transform: scale(1.1);
+}
+.process-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--gold);
+}
+.process-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; color: var(--dark);
+  margin-bottom: 0.7rem;
+}
+.process-desc { color: var(--muted); font-size: 0.86rem; line-height: 1.75; }
+
+/* ── PORTFOLIO ── */
+#portfolio { background: var(--dark2); }
+.portfolio-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+}
+.filter-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.filter-btn {
+  padding: 0.5rem 1.3rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 1px; cursor: pointer;
+  transition: all 0.3s; color: rgba(255,255,255,0.5);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gold); color: var(--dark);
+  border-color: var(--gold);
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+@media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.portfolio-grid{grid-template-columns:1fr;}}
+.portfolio-item {
+  position: relative; overflow: hidden; cursor: pointer;
+  aspect-ratio: 4/3; background: var(--dark3);
+}
+.portfolio-item.tall { grid-row: span 2; aspect-ratio: auto; }
+@media(max-width:900px){.portfolio-item.tall{grid-row:span 1;aspect-ratio:4/3;}}
+.portfolio-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.portfolio-item:hover img { transform: scale(1.08); }
+.portfolio-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,9,6,0.9) 0%, rgba(10,9,6,0.3) 50%, transparent 100%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.8rem;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+.portfolio-overlay h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 1.1rem; margin-bottom: 0.3rem;
+}
+.portfolio-overlay p { color: var(--gold); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; }
+.portfolio-zoom {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(0.8); transition: all 0.3s;
+  color: white; font-size: 0.9rem;
+}
+.portfolio-item:hover .portfolio-zoom { opacity: 1; transform: scale(1); }
+
+/* Lightbox */
+.lightbox {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.95); z-index: 10000;
+  align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: 2rem; right: 2rem;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: white; width: 44px; height: 44px; border-radius: 50%;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.2); }
+.lightbox-caption {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: rgba(255,255,255,0.7); font-size: 0.85rem;
+}
+.lightbox-caption strong { color: var(--gold); display: block; font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+
+/* ── WHY US ── */
+#whyus { background: var(--dark); }
+.whyus-layout {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 6rem; align-items: center;
+}
+@media(max-width:900px){.whyus-layout{grid-template-columns:1fr;gap:3rem;}}
+.whyus-visual { position: relative; }
+.whyus-img-main {
+  width: 100%; aspect-ratio: 3/4; max-height: 520px;
+  object-fit: cover; display: block;
+}
+.whyus-badge {
+  position: absolute; bottom: -24px; right: -24px;
+  background: var(--gold); padding: 1.8rem 2rem;
+  text-align: center; min-width: 140px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.whyus-badge-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 900; color: var(--dark); line-height: 1;
+}
+.whyus-badge-txt { font-size: 0.68rem; color: rgba(0,0,0,0.65); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 0.3rem; }
+.whyus-accent {
+  position: absolute; top: -16px; left: -16px;
+  width: 80px; height: 80px;
+  border: 1.5px solid rgba(201,168,76,0.3);
+  pointer-events: none;
+}
+.feature-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.8rem; }
+.feature-item {
+  display: flex; gap: 1.4rem; align-items: flex-start;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.feature-item:last-child { border-bottom: none; padding-bottom: 0; }
+.feature-icon-wrap {
+  width: 46px; height: 46px; flex-shrink: 0;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.feature-icon-wrap svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.feature-item:hover .feature-icon-wrap { background: rgba(201,168,76,0.15); }
+.feature-title { color: var(--white); font-weight: 600; margin-bottom: 0.35rem; font-size: 0.95rem; }
+.feature-desc { color: rgba(255,255,255,0.4); font-size: 0.85rem; line-height: 1.7; }
+
+/* ── BRANDS ── */
+#brands { background: var(--dark2); padding: 4rem 5%; }
+.brands-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; justify-content: center; }
+.brands-label { color: rgba(255,255,255,0.25); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+.brands-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.08); }
+.brand-badge {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.45);
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+  transition: all 0.3s; cursor: default;
+}
+.brand-badge:hover { border-color: rgba(201,168,76,0.3); color: var(--gold); }
+.brand-badge.featured { border-color: rgba(201,168,76,0.2); color: rgba(255,255,255,0.6); }
+
+/* ── TESTIMONIALS ── */
+#testimonials { background: var(--cream2); overflow: hidden; }
+.testimonials-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem; }
+.testimonials-header .section-sub { max-width: 400px; }
+.testimonials-carousel-wrap { position: relative; overflow: hidden; }
+.testimonials-track {
+  display: flex; gap: 1.5rem;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.testimonial-card {
+  background: var(--white);
+  padding: 2.2rem 2rem;
+  border-bottom: 2.5px solid var(--gold);
+  flex: 0 0 calc(33.333% - 1rem);
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+}
+@media(max-width:900px){.testimonial-card{flex:0 0 calc(50% - 0.75rem);}}
+@media(max-width:560px){.testimonial-card{flex:0 0 100%;}}
+.testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+.stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 1.2rem; }
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; line-height: 1; color: var(--gold);
+  opacity: 0.2; margin-bottom: -1rem; display: block;
+}
+.testimonial-text {
+  color: var(--text); font-size: 0.93rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400; font-size: 1.08rem;
+  line-height: 1.8; margin-bottom: 1.8rem;
+}
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.author-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--dark); font-weight: 700; font-size: 1.1rem;
+  font-family: 'Playfair Display', serif;
+  flex-shrink: 0;
+}
+.author-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+.author-loc { color: var(--muted); font-size: 0.77rem; margin-top: 0.15rem; }
+.testimonials-nav { display: flex; gap: 0.6rem; margin-top: 2.5rem; }
+.t-nav-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.15); background: transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; color: var(--dark);
+}
+.t-nav-btn:hover, .t-nav-btn.active { background: var(--dark); color: var(--gold); border-color: var(--dark); }
+.t-nav-btn svg { width: 16px; height: 16px; }
+
+/* ── CONTACT ── */
+#contact { background: var(--dark); }
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1.35fr;
+  gap: 5rem; align-items: start;
+}
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr;gap:3rem;}}
+.contact-info-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--white); margin-bottom: 1rem; letter-spacing: -0.3px;
+}
+.contact-info-sub { color: rgba(255,255,255,0.4); line-height: 1.8; margin-bottom: 3rem; font-size: 0.93rem; }
+.contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.contact-icon {
+  width: 46px; height: 46px; flex-shrink: 0;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+}
+.contact-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.contact-label { color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.3rem; }
+.contact-value { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.6; }
+.contact-value a { color: inherit; text-decoration: none; }
+.contact-wa {
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  margin-top: 2.5rem; padding: 0.9rem 1.8rem;
+  background: rgba(37,211,102,0.1);
+  border: 1px solid rgba(37,211,102,0.25);
+  color: #25D366; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s; cursor: pointer;
+}
+.contact-wa:hover { background: rgba(37,211,102,0.15); border-color: rgba(37,211,102,0.5); }
+.contact-wa svg { width: 18px; height: 18px; fill: #25D366; }
+
+/* Form */
+.contact-form {
+  background: var(--dark3);
+  padding: 3rem 2.5rem;
+  border: 1px solid rgba(201,168,76,0.12);
+  position: relative;
+}
+.contact-form::before {
+  content:''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent);
+}
+.form-heading {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); margin-bottom: 0.4rem; font-size: 1.35rem;
+}
+.form-sub { color: rgba(255,255,255,0.3); font-size: 0.82rem; margin-bottom: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+  display: block; color: rgba(255,255,255,0.4);
+  font-size: 0.72rem; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 0.55rem; font-weight: 500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.85rem 1rem;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  transition: border-color 0.3s, background 0.3s; outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-group select option { background: var(--dark3); }
+.form-group input.error, .form-group select.error, .form-group textarea.error { border-color: #E53935; }
+.field-error { color: #E53935; font-size: 0.72rem; margin-top: 0.35rem; display: block; }
+.form-submit { width: 100%; padding: 1.1rem; font-size: 0.83rem; margin-top: 0.8rem; }
+.form-success {
+  display: none; background: rgba(37,211,102,0.08);
+  border: 1px solid rgba(37,211,102,0.25);
+  color: #25D366; padding: 1rem 1.2rem;
+  margin-top: 1rem; font-size: 0.88rem; text-align: center;
+}
+.btn-spinner {
+  display: none; width: 15px; height: 15px;
+  border: 2px solid rgba(0,0,0,0.25); border-top-color: var(--dark);
+  border-radius: 50%; animation: spin 0.7s linear infinite;
+  margin-right: 0.5rem; vertical-align: middle;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.btn-loading .btn-spinner { display: inline-block; }
+
+/* ── FOOTER ── */
+footer { background: #060504; padding: 5rem 5% 2.5rem; }
+.footer-top {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 4rem;
+}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.footer-top{grid-template-columns:1fr;}}
+.footer-brand-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem; font-weight: 700; color: var(--gold); margin-bottom: 1.2rem;
+}
+.footer-brand-logo span { color: rgba(255,255,255,0.35); font-weight: 300; }
+.footer-brand p { color: rgba(255,255,255,0.3); font-size: 0.85rem; line-height: 1.85; max-width: 260px; }
+.footer-social { display: flex; gap: 0.8rem; margin-top: 1.8rem; }
+.footer-social-link {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; text-decoration: none;
+}
+.footer-social-link:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+.footer-social-link svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.4); transition: fill 0.3s; }
+.footer-social-link:hover svg { fill: var(--gold); }
+.footer-col h4 {
+  color: rgba(255,255,255,0.25); font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.footer-col a, .footer-col p {
+  display: block; color: rgba(255,255,255,0.35);
+  text-decoration: none; font-size: 0.86rem;
+  margin-bottom: 0.7rem; cursor: pointer; transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-col .highlight { color: var(--gold) !important; }
+.footer-divider { height: 1px; background: rgba(255,255,255,0.04); margin-bottom: 2.5rem; }
+.footer-bottom {
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { color: rgba(255,255,255,0.2); font-size: 0.8rem; }
+.footer-bottom a { color: var(--gold); text-decoration: none; }
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 2rem; left: 2rem;
+  background: #25D366; color: white;
+  width: 60px; height: 60px; border-radius: 50%; border: none;
+  font-size: 1.7rem; cursor: pointer; z-index: 2000;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.6); }
+.wa-float-pulse {
+  position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid rgba(37,211,102,0.35);
+  animation: waPulse 2.2s infinite;
+}
+@keyframes waPulse { 0%{transform:scale(1);opacity:1;} 100%{transform:scale(1.6);opacity:0;} }
+.wa-tooltip {
+  position: absolute; left: 72px; bottom: 50%;
+  transform: translateY(50%);
+  background: var(--dark); color: rgba(255,255,255,0.85);
+  padding: 0.5rem 1rem; font-size: 0.77rem;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity 0.3s;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.wa-float:hover .wa-tooltip { opacity: 1; }
+
+/* ── ADMIN FAB ── */
+.admin-fab {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--gold); color: var(--dark);
+  width: 52px; height: 52px; border-radius: 50%; border: none;
+  font-size: 1.2rem; cursor: pointer; z-index: 2000;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.4); transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.admin-fab:hover { transform: scale(1.1); background: var(--gold-light); }
+
+/* ── TOAST ── */
+.toast-container { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.8rem; pointer-events: none; }
+.toast {
+  background: var(--dark3); border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--gold); padding: 1rem 1.4rem;
+  min-width: 300px; max-width: 380px;
+  animation: toastIn 0.4s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4); pointer-events: all;
+}
+.toast.success { border-left-color: #25D366; }
+.toast.error { border-left-color: #E53935; }
+.toast-title { color: #fff; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.3rem; }
+.toast-msg { color: rgba(255,255,255,0.45); font-size: 0.8rem; line-height: 1.5; }
+@keyframes toastIn { from{opacity:0;transform:translateX(30px);} to{opacity:1;transform:translateX(0);} }
+
+/* ── VERSION BADGE ── */
+.version-badge {
+  position: fixed; top: 80px; right: 1rem;
+  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+  color: var(--gold); font-size: 0.62rem; font-weight: 700; letter-spacing: 1.5px;
+  padding: 0.2rem 0.6rem; pointer-events: none; z-index: 999;
+}
+
+/* ── WA STATUS ── */
+.wa-status-bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1rem; background: rgba(37,211,102,0.06); border: 1px solid rgba(37,211,102,0.15); font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem; }
+.wa-dot { width: 7px; height: 7px; border-radius: 50%; background: #25D366; animation: waDot 1.5s infinite; flex-shrink: 0; }
+.wa-dot.inactive { background: rgba(255,255,255,0.2); animation: none; }
+@keyframes waDot { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+/* ── NOTIF LOG ── */
+.notif-log-item { display: flex; align-items: flex-start; gap: 1rem; padding: 0.8rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.notif-log-item:last-child { border-bottom: none; }
+.notif-log-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+.notif-log-icon.wa { background: rgba(37,211,102,0.15); }
+.notif-log-icon.fail { background: rgba(229,57,53,0.15); }
+.notif-log-info { flex: 1; }
+.notif-log-title { color: rgba(255,255,255,0.8); font-size: 0.82rem; margin-bottom: 0.2rem; }
+.notif-log-time { color: rgba(255,255,255,0.3); font-size: 0.72rem; }
+
+/* ── ADMIN ── */
+#adminPage { display: none; position: fixed; inset: 0; background: var(--dark); z-index: 3000; overflow-y: auto; }
+#adminPage.visible { display: block; }
+.admin-header { background: var(--dark2); border-bottom: 1px solid rgba(201,168,76,0.15); padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+.admin-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.2rem; font-weight: 700; }
+.admin-logo span { color: rgba(255,255,255,0.4); font-size: 0.8rem; font-weight: 400; margin-left: 0.5rem; }
+.admin-close { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); padding: 0.5rem 1rem; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; transition: all 0.3s; }
+.admin-close:hover { background: rgba(229,57,53,0.1); border-color: var(--red); color: var(--red); }
+.admin-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 64px); }
+.admin-sidebar { background: rgba(0,0,0,0.3); border-right: 1px solid rgba(255,255,255,0.05); padding: 1.5rem 0; }
+.sidebar-label { color: rgba(255,255,255,0.18); font-size: 0.62rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; padding: 0 1.5rem; margin: 1.2rem 0 0.5rem; }
+.sidebar-item { display: flex; align-items: center; gap: 0.8rem; padding: 0.85rem 1.5rem; color: rgba(255,255,255,0.45); cursor: pointer; transition: all 0.2s; font-size: 0.88rem; font-weight: 500; border-left: 2px solid transparent; }
+.sidebar-item:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.03); }
+.sidebar-item.active { color: var(--gold); background: rgba(201,168,76,0.05); border-left-color: var(--gold); }
+.sidebar-item .icon { font-size: 1rem; width: 20px; text-align: center; }
+.admin-content { padding: 2rem; }
+.admin-tab { display: none; }
+.admin-tab.active { display: block; }
+.admin-page-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); margin-bottom: 0.5rem; }
+.admin-page-sub { color: rgba(255,255,255,0.35); font-size: 0.87rem; margin-bottom: 2rem; }
+.stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+@media(max-width:900px){.stat-cards{grid-template-columns:repeat(2,1fr);}}
+.stat-card { background: var(--dark3); border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem; position: relative; overflow: hidden; }
+.stat-card::after { content:''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--gold); opacity: 0.35; }
+.stat-card-icon { font-size: 1.5rem; margin-bottom: 0.8rem; }
+.stat-card-val { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+.stat-card-label { color: rgba(255,255,255,0.35); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+.stat-card-change { margin-top: 0.5rem; font-size: 0.78rem; color: var(--green); }
+.admin-table-wrap { background: var(--dark3); border: 1px solid rgba(255,255,255,0.05); overflow: hidden; }
+.admin-table-header { padding: 1rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+.admin-table-title { color: var(--white); font-weight: 600; font-size: 0.95rem; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th { padding: 0.8rem 1.5rem; text-align: left; color: rgba(255,255,255,0.25); font-size: 0.7rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.admin-table td { padding: 1rem 1.5rem; color: rgba(255,255,255,0.75); font-size: 0.87rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: rgba(255,255,255,0.02); }
+.badge { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; }
+.badge-new { background: rgba(201,168,76,0.12); color: var(--gold); }
+.badge-pending { background: rgba(255,152,0,0.12); color: #FF9800; }
+.badge-done { background: rgba(76,175,80,0.12); color: #4CAF50; }
+.badge-closed { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35); }
+.admin-btn { background: var(--gold); color: var(--dark); border: none; padding: 0.5rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.admin-btn:hover { background: var(--gold-light); }
+.admin-btn-sm { padding: 0.3rem 0.8rem; font-size: 0.75rem; }
+.admin-btn-danger { background: rgba(229,57,53,0.12); color: var(--red); border: 1px solid rgba(229,57,53,0.25); }
+.admin-btn-danger:hover { background: rgba(229,57,53,0.2); }
+.admin-btn-outline { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); }
+.admin-btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.portfolio-manager-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+.pm-item { background: var(--dark4); border: 1px solid rgba(255,255,255,0.06); overflow: hidden; transition: border-color 0.3s; }
+.pm-item:hover { border-color: rgba(201,168,76,0.25); }
+.pm-item img { width: 100%; height: 120px; object-fit: cover; display: block; }
+.pm-item-info { padding: 0.7rem; }
+.pm-item-title { color: rgba(255,255,255,0.75); font-size: 0.8rem; margin-bottom: 0.3rem; }
+.pm-item-cat { color: var(--gold); font-size: 0.72rem; }
+.pm-item-actions { padding: 0.5rem 0.7rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 0.4rem; }
+.settings-section { background: var(--dark3); border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem; margin-bottom: 1.5rem; }
+.settings-section h3 { color: var(--white); margin-bottom: 1.2rem; font-size: 1rem; }
+.settings-field { margin-bottom: 1rem; }
+.settings-field label { display: block; color: rgba(255,255,255,0.45); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.4rem; }
+.settings-field input, .settings-field textarea { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 0.7rem 1rem; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; }
+.settings-field input:focus, .settings-field textarea:focus { border-color: var(--gold); }
+.settings-field textarea { min-height: 80px; resize: vertical; }
+.settings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.chart-bar-wrap { background: var(--dark3); border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem; margin-bottom: 1.5rem; }
+.chart-title { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-bottom: 1.5rem; font-weight: 500; }
+.chart-bars { display: flex; align-items: flex-end; gap: 0.8rem; height: 120px; }
+.chart-bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; height: 100%; justify-content: flex-end; }
+.chart-bar { width: 100%; background: linear-gradient(to top, var(--gold), var(--gold-light)); opacity: 0.65; transition: opacity 0.2s; }
+.chart-bar:hover { opacity: 1; }
+.chart-bar-label { color: rgba(255,255,255,0.25); font-size: 0.62rem; }
+.admin-login { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: var(--dark); }
+.login-box { background: var(--dark3); border: 1px solid rgba(201,168,76,0.15); padding: 3rem; width: 380px; max-width: 90vw; }
+.login-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); text-align: center; margin-bottom: 0.3rem; }
+.login-logo span { color: rgba(255,255,255,0.4); font-weight: 300; }
+.login-sub { text-align: center; color: rgba(255,255,255,0.3); font-size: 0.82rem; margin-bottom: 2rem; }
+.login-field { margin-bottom: 1rem; }
+.login-field label { display: block; color: rgba(255,255,255,0.4); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+.login-field input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 0.8rem 1rem; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; }
+.login-field input:focus { border-color: var(--gold); }
+.login-btn { width: 100%; padding: 0.9rem; font-size: 0.9rem; margin-top: 0.5rem; }
+.login-hint { text-align: center; color: rgba(255,255,255,0.18); font-size: 0.78rem; margin-top: 1.5rem; }
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9999; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--dark3); border: 1px solid rgba(201,168,76,0.15); padding: 2rem; max-width: 90vw; width: 500px; max-height: 90vh; overflow-y: auto; position: relative; }
+.modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: rgba(255,255,255,0.35); font-size: 1.3rem; cursor: pointer; transition: color 0.2s; }
+.modal-close:hover { color: var(--white); }
+.modal h2 { font-family: 'Playfair Display', serif; color: var(--white); margin-bottom: 0.5rem; }
+.modal p { color: rgba(255,255,255,0.45); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+@keyframes fadeLeft { from{opacity:0;transform:translateX(28px);} to{opacity:1;transform:translateX(0);} }
+.fade-in { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-in-left { opacity: 0; transform: translateX(-22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-in-left.visible { opacity: 1; transform: translateX(0); }
+.map-section {
+    padding: 60px 20px;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+.map-section h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.map-section p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.map-container {
+    max-width: 1000px;
+    margin: auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.direction-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.direction-btn:hover {
+    background: #444;
+}
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:0 4%;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-stats{gap:1.5rem;}
+  .hero-content{padding-top:80px;}
+  section{padding:5rem 4%;}
+  #brands{padding:3rem 4%;}
+}
+@media(max-width:480px){
+  .hero-stats{display:none;}
+  .hero-btns{flex-direction:column;}
+  .hero-btns button{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">GT <span>Interiors</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- VERSION BADGE -->
+<div class="version-badge">Yogi Design</div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/918608672413?text=Hello%20GT%20Interiors%2C%20I%27m%20interested%20in%20your%20services." target="_blank">
+  <div class="wa-float-pulse"></div>
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.1 1.517 5.827L.057 23.082a.5.5 0 0 0 .602.632l5.532-1.451A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 0 1-4.964-1.349l-.356-.21-3.688.968.984-3.594-.232-.37A9.807 9.807 0 0 1 2.182 12C2.182 6.566 6.566 2.182 12 2.182S21.818 6.566 21.818 12 17.434 21.818 12 21.818z"/></svg>
+  <span class="wa-tooltip">Chat on WhatsApp</span>
+</a>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="scrollToSection('hero')">GT <span>Interiors</span></div>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('hero')" class="active">Home</a></li>
+    <li><a onclick="scrollToSection('services')">Services</a></li>
+    <li><a onclick="scrollToSection('portfolio')">Portfolio</a></li>
+    <li><a onclick="scrollToSection('whyus')">About</a></li>
+    <li><a onclick="scrollToSection('testimonials')">Reviews</a></li>
+    <li><a onclick="scrollToSection('contact')" class="nav-cta">Get Quote</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MAIN SITE -->
+<div id="mainSite">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Coimbatore's Finest · Est. 2016 · Peelamedu</span>
+    </div>
+    <h1 class="hero-title">
+      Premium <em>Interior</em><br>Design Studio
+    </h1>
+    <p class="hero-desc">
+      Transforming spaces into extraordinary living experiences across Coimbatore — from modular kitchens to full home interiors, crafted with precision and passion.
+    </p>
+    
+  </div>
+
+  <!-- Right strip images -->
+  <div class="hero-visual-strip">
+    <div class="hero-strip-item">
+      <img src="img1.jpeg" alt="Kitchen Interior" onerror="this.parentNode.style.background='linear-gradient(135deg,#1E1B17,#2A2318)'">
+      <div class="hero-strip-overlay"></div>
+    </div>
+    <div class="hero-strip-item">
+      <img src="img5.jpeg" alt="Wardrobe" onerror="this.parentNode.style.background='linear-gradient(135deg,#1A1612,#252017)'">
+      <div class="hero-strip-overlay"></div>
+    </div>
+    <div class="hero-strip-item">
+      <img src="img9.jpeg" alt="TV Unit" onerror="this.parentNode.style.background='linear-gradient(135deg,#161310,#201D15)'">
+      <div class="hero-strip-overlay"></div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" data-count="500">0<span>+</span></div>
+      <div class="stat-label">Projects Done</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="8">0<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="98">0<span>%</span></div>
+      <div class="stat-label">Satisfaction Rate</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<!-- MARQUEE BAND -->
+<div class="marquee-band">
+  <div class="marquee-inner" aria-hidden="true">
+    <div class="marquee-item">Modular Kitchens<div class="dot"></div></div>
+    <div class="marquee-item">Wardrobes &amp; Storage<div class="dot"></div></div>
+    <div class="marquee-item">TV &amp; Living Units<div class="dot"></div></div>
+    <div class="marquee-item">Bedroom Interiors<div class="dot"></div></div>
+    <div class="marquee-item">False Ceiling &amp; Decor<div class="dot"></div></div>
+    <div class="marquee-item">Office Interiors<div class="dot"></div></div>
+    <div class="marquee-item">5-Year Warranty<div class="dot"></div></div>
+    <div class="marquee-item">Premium Materials<div class="dot"></div></div>
+    <div class="marquee-item">Modular Kitchens<div class="dot"></div></div>
+    <div class="marquee-item">Wardrobes &amp; Storage<div class="dot"></div></div>
+    <div class="marquee-item">TV &amp; Living Units<div class="dot"></div></div>
+    <div class="marquee-item">Bedroom Interiors<div class="dot"></div></div>
+    <div class="marquee-item">False Ceiling &amp; Decor<div class="dot"></div></div>
+    <div class="marquee-item">Office Interiors<div class="dot"></div></div>
+    <div class="marquee-item">5-Year Warranty<div class="dot"></div></div>
+    <div class="marquee-item">Premium Materials<div class="dot"></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-eyebrow"><span>What We Do</span></div>
+    <h2 class="section-title light">Our <em>Expertise</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.4);margin-top:0.6rem">Complete interior solutions for your home and office, handcrafted by expert artisans using only premium materials.</p>
+  </div>
+  <div class="services-grid fade-in">
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="service-title">Modular Kitchens</div>
+      <p class="service-desc">Custom-designed kitchens with premium laminates, ISI-marked plywoods, Hettich / Hafele hardware, and smart storage solutions tailored to your cooking style.</p>
+      <div class="service-link" onclick="scrollToSection('contact')">Get Quote <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      </div>
+      <div class="service-title">Wardrobes & Storage</div>
+      <p class="service-desc">Floor-to-ceiling wardrobes in laminate, PU, or acrylic finishes with mirrors, soft-close drawers, and organisational accessories for maximum utility.</p>
+      <div class="service-link" onclick="scrollToSection('contact')">Get Quote <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="service-title">TV & Living Units</div>
+      <p class="service-desc">Stunning TV panels with backlit features, floating shelves, and media storage units that become the defining focal point of your living space.</p>
+      <div class="service-link" onclick="scrollToSection('contact')">Get Quote <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M3 12h18M3 12a9 9 0 1 0 18 0M3 12a9 9 0 1 1 18 0M12 3v9"/><circle cx="12" cy="12" r="1"/></svg>
+      </div>
+      <div class="service-title">Bedroom Interiors</div>
+      <p class="service-desc">Complete bedroom transformations: custom beds, study tables, dressing units, and ambient lighting designed for rest, privacy, and personal expression.</p>
+      <div class="service-link" onclick="scrollToSection('contact')">Get Quote <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <div class="service-title">Office Interiors</div>
+      <p class="service-desc">Professional workspaces built for productivity — reception desks, cabin furniture, conference rooms, and breakout areas with ergonomic precision.</p>
+      <div class="service-link" onclick="scrollToSection('contact')">Get Quote <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+      </div>
+      <div class="service-title">False Ceiling & Decor</div>
+      <p class="service-desc">Creative false ceiling designs, accent walls, wallpapers, and complete décor packages with ambient lighting to elevate every corner of your home.</p>
+      <div class="service-link" onclick="scrollToSection('contact')">Get Quote <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header fade-in">
+    <div class="section-eyebrow" style="justify-content:center"><span>How We Work</span></div>
+    <h2 class="section-title">Our <em>Process</em></h2>
+    <p class="section-sub">From first consultation to final handover — a seamless, stress-free experience designed around you.</p>
+  </div>
+  <div class="process-steps fade-in">
+    <div class="process-step">
+      <div class="process-num-wrap"><div class="process-num">01</div></div>
+      <div class="process-title">Free Consultation</div>
+      <p class="process-desc">Share your vision, budget, and timeline with our design consultant. We visit your site or meet at our showroom in Peelamedu.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num-wrap"><div class="process-num">02</div></div>
+      <div class="process-title">Design & Planning</div>
+      <p class="process-desc">Our team crafts detailed explain renders and mood boards so you see exactly how your space will look before a single nail is placed.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num-wrap"><div class="process-num">03</div></div>
+      <div class="process-title">Precision Execution</div>
+      <p class="process-desc">Our craftsmen install using only ISI-marked materials and branded hardware. Regular quality checks keep work on schedule.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num-wrap"><div class="process-num">04</div></div>
+      <div class="process-title">Handover & Warranty</div>
+      <p class="process-desc">Walk-through inspection with you, final touch-ups, and a 5-year warranty certificate. Your dream space, delivered with pride.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-eyebrow"><span>Our Work</span></div>
+      <h2 class="section-title light">Recent <em>Projects</em></h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filterPortfolio('all',this)">All</button>
+      <button class="filter-btn" onclick="filterPortfolio('kitchen',this)">Kitchen</button>
+      <button class="filter-btn" onclick="filterPortfolio('wardrobe',this)">Wardrobe</button>
+      <button class="filter-btn" onclick="filterPortfolio('tv',this)">TV Unit</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid fade-in" id="portfolioGrid">
+    <div class="portfolio-item tall" data-cat="kitchen" onclick="openLightbox('img1.jpeg','Modular Kitchen','Kitchen · Peelamedu')">
+      <img src="img1.jpeg" alt="Kitchen" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Modular Kitchen</h3><p>Kitchen · Peelamedu</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="wardrobe" onclick="openLightbox('img2.jpeg','Bedroom Wardrobe','Wardrobe · Coimbatore')">
+      <img src="img2.jpeg" alt="Wardrobe" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Bedroom Wardrobe</h3><p>Wardrobe · Coimbatore</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="tv" onclick="openLightbox('img3.jpeg','TV Entertainment Unit','TV Unit · Peelamedu')">
+      <img src="img3.jpeg" alt="TV Unit" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>TV Entertainment Unit</h3><p>TV Unit · Peelamedu</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="kitchen" onclick="openLightbox('img4.jpeg','Premium Kitchen','Kitchen · Coimbatore')">
+      <img src="img4.jpeg" alt="Kitchen" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Premium Kitchen</h3><p>Kitchen · Coimbatore</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="wardrobe" onclick="openLightbox('img5.jpeg','Sliding Wardrobe','Wardrobe · Saravanampatti')">
+      <img src="img5.jpeg" alt="Wardrobe" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Sliding Wardrobe</h3><p>Wardrobe · Saravanampatti</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="tv" onclick="openLightbox('img6.jpeg','Living Room Panel','TV Unit · Coimbatore')">
+      <img src="img6.jpeg" alt="TV Unit" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Living Room Panel</h3><p>TV Unit · Coimbatore</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="wardrobe" onclick="openLightbox('img7.jpeg','Marble Finish Wardrobe','Wardrobe · Peelamedu')">
+      <img src="img7.jpeg" alt="Wardrobe" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Marble Finish Wardrobe</h3><p>Wardrobe · Peelamedu</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="kitchen" onclick="openLightbox('img8.jpeg','Bold Yellow Kitchen','Kitchen · Gandhipuram')">
+      <img src="img8.jpeg" alt="Kitchen" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Bold Yellow Kitchen</h3><p>Kitchen · Gandhipuram</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+    <div class="portfolio-item" data-cat="tv" onclick="openLightbox('img9.jpeg','Luxury TV Wall','TV Unit · Coimbatore')">
+      <img src="img9.jpeg" alt="TV Unit" onerror="this.style.display='none'">
+      <div class="portfolio-overlay"><h3>Luxury TV Wall</h3><p>TV Unit · Coimbatore</p></div>
+      <div class="portfolio-zoom">⊕</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="whyus">
+  <div class="whyus-layout">
+    <div class="whyus-visual fade-in-left">
+      <div class="whyus-accent"></div>
+      <img class="whyus-img-main" src="img15.jpeg" alt="GT Interiors Showroom" onerror="this.parentNode.style.background='linear-gradient(135deg,#1E1B17,#2A2318)';this.style.display='none'">
+      <div class="whyus-badge">
+        <div class="whyus-badge-num">8+</div>
+        <div class="whyus-badge-txt">Years of<br>Excellence</div>
+      </div>
+    </div>
+
+    <div class="whyus-text fade-in">
+      <div class="section-eyebrow"><span>Why Choose Us</span></div>
+      <h2 class="section-title light">Crafting <em>Spaces</em><br>With Purpose</h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.95rem;line-height:1.8;margin-top:0.8rem">Based in Peelamedu, GT Interiors has been transforming homes across Tamil Nadu with bespoke designs that balance aesthetics and functionality.</p>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">On-Time Delivery</div>
+            <div class="feature-desc">We respect your time. Every project is delivered within the committed timeline with zero compromise on quality.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">Premium Materials Only</div>
+            <div class="feature-desc">ISI-marked plywoods, branded Hettich / Hafele hardware, and high-quality laminates — because lasting quality is non-negotiable.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">5-Year Warranty</div>
+            <div class="feature-desc">All work comes with a comprehensive 5-year warranty on workmanship and structural integrity — your investment is fully protected.</div>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">Transparent Pricing</div>
+            <div class="feature-desc">Detailed quotations with zero hidden charges. What you see in the estimate is exactly what you pay.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS TRUST BAR -->
+<div id="brands">
+  <div class="brands-inner">
+    <span class="brands-label">Trusted Materials</span>
+    <div class="brands-divider"></div>
+    <div class="brand-badge featured">Hettich</div>
+    <div class="brand-badge featured">Hafele</div>
+    <div class="brand-badge">HDHMR Board</div>
+    <div class="brand-badge">Greenlam</div>
+    <div class="brand-badge">Century Ply</div>
+    <div class="brand-badge">ISI Marked</div>
+    <div class="brands-divider"></div>
+    <span class="brands-label">500+ Projects</span>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div>
+      <div class="section-eyebrow"><span>Client Reviews</span></div>
+      <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+      <p class="section-sub">500+ happy families across Coimbatore and beyond trust GT Interiors.</p>
+    </div>
+    <div class="testimonials-nav">
+      <button class="t-nav-btn" id="prevBtn" onclick="moveCarousel(-1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="t-nav-btn" id="nextBtn" onclick="moveCarousel(1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="testimonials-carousel-wrap fade-in">
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">GT Interiors transformed our kitchen beyond expectations. The quality of materials and finishing is absolutely top-notch. Highly recommend for anyone in Coimbatore looking for premium interiors.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">R</div>
+          <div><div class="author-name">Ramesh Kumar</div><div class="author-loc">📍 Peelamedu, Coimbatore</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">We had our entire 3BHK done by GT Interiors. From the modular kitchen to wardrobes and TV unit — everything was delivered on time and exactly as designed. Exceptional team!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div><div class="author-name">Priya Suresh</div><div class="author-loc">📍 Saravanampatti, Coimbatore</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">The marble finish wardrobe for our master bedroom is absolutely stunning. Great team, professional execution, honest pricing. We'll definitely use GT Interiors again.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">A</div>
+          <div><div class="author-name">Anand Krishnan</div><div class="author-loc">📍 Vadavalli, Coimbatore</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">From the initial consultation to the final handover, the GT Interiors team was professional and responsive. Our office interior looks world-class. Truly a premium experience.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div><div class="author-name">Suresh Venkatesan</div><div class="author-loc">📍 Gandhipuram, Coimbatore</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">The false ceiling and TV unit they designed for our living room has been a talking point for every visitor. Brilliant craftsmanship and they stuck to their timeline perfectly.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div><div class="author-name">Meena Balakrishnan</div><div class="author-loc">📍 RS Puram, Coimbatore</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="fade-in">
+      <div class="section-eyebrow"><span>Contact Us</span></div>
+      <h2 class="contact-info-title">Let's Build Your<br><em style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic">Dream Space</em></h2>
+      <p class="contact-info-sub">Visit our showroom in Peelamedu or send us a message. Our design consultants will get back to you within 24 hours.</p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">GT Interiors, Peelamedu,<br>Coimbatore – 641 004, Tamil Nadu</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.43 2 2 0 0 1 3.56 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.76a16 16 0 0 0 5.66 5.66l1.06-.89a2 2 0 0 1 2.11-.45c.908.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value"><a href="tel:+918608672413">+91 86086 72413</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value"><a href="mailto:gtinterior9699@gmail.com">gtinterior9699@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: By Appointment</div>
+          </div>
+        </div>
+      </div>
+
+      <a class="contact-wa" href="https://wa.me/918608672413?text=Hello%20GT%20Interiors%2C%20I%27d%20like%20a%20free%20consultation." target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.1 1.517 5.827L.057 23.082a.5.5 0 0 0 .602.632l5.532-1.451A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 0 1-4.964-1.349l-.356-.21-3.688.968.984-3.594-.232-.37A9.807 9.807 0 0 1 2.182 12C2.182 6.566 6.566 2.182 12 2.182S21.818 6.566 21.818 12 17.434 21.818 12 21.818z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-form fade-in" id="contactFormWrap">
+      <h3 class="form-heading">Request a Free Quote</h3>
+      <p class="form-sub">Fill in your details and we'll get back to you within 2 hours.</p>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="Ravi"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Kumar"></div>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="fphone" placeholder="+91 98765 43210"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="femail" placeholder="you@example.com"></div>
+      <div class="form-group">
+        <label>Service Interested In</label>
+        <select id="fservice">
+          <option value="">Select a service...</option>
+          <option>Modular Kitchen</option>
+          <option>Wardrobe</option>
+          <option>TV Unit</option>
+          <option>Full Home Interior</option>
+          <option>Bedroom Interior</option>
+          <option>Office Interior</option>
+          <option>False Ceiling</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message / Requirements</label><textarea id="fmsg" placeholder="Tell us about your space — flat size, budget range, timeline..."></textarea></div>
+      <button class="btn-primary form-submit" id="submitBtn" onclick="submitContactForm()">
+        <span class="btn-spinner" id="btnSpinner"></span>
+        <span id="btnText">Send My Request →</span>
+      </button>
+      <div class="form-success" id="formSuccess">
+        ✅ <strong>Request Sent!</strong> Our team has been notified and will contact you within 2 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">GT <span>Interiors</span></div>
+      <p>Coimbatore's premier interior design studio, transforming spaces with precision and passion since 2016. Based in Peelamedu, serving all of Tamil Nadu.</p>
+      <div class="footer-social">
+        <a class="footer-social-link" href="#" title="Instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a class="footer-social-link" href="https://wa.me/918608672413" target="_blank" title="WhatsApp">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.116.553 4.1 1.517 5.827L.057 23.082a.5.5 0 0 0 .602.632l5.532-1.451A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 0 1-4.964-1.349l-.356-.21-3.688.968.984-3.594-.232-.37A9.807 9.807 0 0 1 2.182 12C2.182 6.566 6.566 2.182 12 2.182S21.818 6.566 21.818 12 17.434 21.818 12 21.818z"/></svg>
+        </a>
+        <a class="footer-social-link" href="#" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a class="footer-social-link" href="#" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--dark2)" style="fill:#060504"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a onclick="scrollToSection('services')">Modular Kitchens</a>
+      <a onclick="scrollToSection('services')">Wardrobes</a>
+      <a onclick="scrollToSection('services')">TV Units</a>
+      <a onclick="scrollToSection('services')">Bedroom Design</a>
+      <a onclick="scrollToSection('services')">Office Interiors</a>
+      <a onclick="scrollToSection('services')">False Ceiling</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a onclick="scrollToSection('whyus')">About Us</a>
+      <a onclick="scrollToSection('process')">How We Work</a>
+      <a onclick="scrollToSection('portfolio')">Our Work</a>
+      <a onclick="scrollToSection('testimonials')">Reviews</a>
+      <a onclick="scrollToSection('contact')">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Peelamedu, Coimbatore</p>
+      <p>Tamil Nadu – 641 004</p>
+      <p class="highlight" style="margin-top:0.8rem">+91 86086 72413</p>
+      <p class="highlight">gtinterior9699@gmail.com</p>
+      <p style="margin-top:0.8rem;color:rgba(255,255,255,0.25);font-size:0.8rem">Mon–Sat: 9 AM – 7 PM</p>
+    </div>
+  </div>
+  
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <p>© 2025 GT Interiors. All rights reserved. Peelamedu, Coimbatore.</p>
+    <p>Crafted with ❤️ for <a>GT Interiors</a> · V3.0</p>
+  </div>
+</footer>
+<!-- Google Map Section -->
+ <section class="map-section">
+    <div class="container">
+        <h2>📍 Our Location</h2>
+        <p>GT Interiors, Coimbatore, Tamil Nadu</p>
+
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps?q=Coimbatore,Tamil+Nadu&output=embed"
+                width="100%" 
+                height="400" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="map-btn">
+            <a href="https://www.google.com/maps?q=Coimbatore,Tamil+Nadu" 
+               target="_blank" 
+               class="direction-btn">
+               Get Directions
+            </a>
+        </div>
+    </div>
+</section>
+</div><!-- /mainSite -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption"><strong id="lightboxTitle"></strong><span id="lightboxSub"></span></div>
+</div>
+
+<!-- ADMIN FAB (hidden by default, reveal via keyboard shortcut) -->
+<button class="admin-fab" id="adminFab" style="display:none" onclick="showAdminLogin()" title="Admin Panel">⚙️</button>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLoginOverlay" style="display:none;position:fixed;inset:0;background:var(--dark);z-index:4000;">
+  <div class="admin-login">
+    <div class="login-box">
+      <div class="login-logo">GT <span>Admin</span></div>
+      <div class="login-sub">Interior Management Dashboard</div>
+      <div class="login-field"><label>Username</label><input type="text" id="adminUser" placeholder="admin" value="admin"></div>
+      <div class="login-field"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••"></div>
+      <button class="btn-primary login-btn" onclick="doLogin()">Login to Dashboard →</button>
+      <p class="login-hint">Demo: admin / gt2024</p>
+      <p style="text-align:center;margin-top:1rem"><a style="color:rgba(255,255,255,0.2);font-size:0.78rem;cursor:pointer" onclick="hideAdminLogin()">← Back to Website</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminPage">
+  <div class="admin-header">
+    <div><span class="admin-logo">GT <span>Admin v3.0</span></span></div>
+    <div style="display:flex;gap:0.8rem;align-items:center">
+      <span style="color:rgba(255,255,255,0.35);font-size:0.82rem">👤 Admin</span>
+      <button class="admin-close" onclick="closeAdmin()">✕ Exit Dashboard</button>
+    </div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div class="sidebar-label">Main</div>
+      <div class="sidebar-item active" onclick="switchTab('dashboard',this)"><span class="icon">📊</span> Dashboard</div>
+      <div class="sidebar-item" onclick="switchTab('enquiries',this)"><span class="icon">📬</span> Enquiries <span style="margin-left:auto;background:var(--gold);color:var(--dark);padding:0.1rem 0.5rem;border-radius:20px;font-size:0.7rem;font-weight:700" id="enquiryBadge">3</span></div>
+      <div class="sidebar-item" onclick="switchTab('portfolio',this)"><span class="icon">🖼</span> Portfolio</div>
+      <div class="sidebar-label">Manage</div>
+      <div class="sidebar-item" onclick="switchTab('testimonials',this)"><span class="icon">⭐</span> Testimonials</div>
+      <div class="sidebar-item" onclick="switchTab('analytics',this)"><span class="icon">📈</span> Analytics</div>
+      <div class="sidebar-item" onclick="switchTab('notifications',this)"><span class="icon">🔔</span> WA Notifications <span style="margin-left:auto;background:rgba(37,211,102,0.15);color:#25D366;padding:0.1rem 0.5rem;border-radius:20px;font-size:0.7rem;font-weight:700" id="notifBadge">0</span></div>
+      <div class="sidebar-item" onclick="switchTab('settings',this)"><span class="icon">⚙️</span> Settings</div>
+    </div>
+    <div class="admin-content">
+      <!-- DASHBOARD TAB -->
+      <div class="admin-tab active" id="tab-dashboard">
+        <div class="admin-page-title">Dashboard Overview</div>
+        <div class="admin-page-sub">Welcome back! Here's what's happening with GT Interiors.</div>
+        <div class="stat-cards">
+          <div class="stat-card"><div class="stat-card-icon">📬</div><div class="stat-card-val" id="totalEnquiries">12</div><div class="stat-card-label">Total Enquiries</div><div class="stat-card-change">↑ 3 new today</div></div>
+          <div class="stat-card"><div class="stat-card-icon">✅</div><div class="stat-card-val">8</div><div class="stat-card-label">Projects Active</div><div class="stat-card-change">↑ 2 this week</div></div>
+          <div class="stat-card"><div class="stat-card-icon">🖼</div><div class="stat-card-val" id="portfolioCount">9</div><div class="stat-card-label">Portfolio Items</div><div class="stat-card-change">Last updated today</div></div>
+          <div class="stat-card"><div class="stat-card-icon">⭐</div><div class="stat-card-val">4.9</div><div class="stat-card-label">Avg. Rating</div><div class="stat-card-change">Based on 127 reviews</div></div>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-header"><span class="admin-table-title">Recent Enquiries</span><button class="admin-btn admin-btn-sm" onclick="switchTab('enquiries',null)">View All</button></div>
+          <table class="admin-table"><thead><tr><th>Name</th><th>Service</th><th>Date</th><th>Status</th></tr></thead><tbody id="recentEnquiries"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ENQUIRIES TAB -->
+      <div class="admin-tab" id="tab-enquiries">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+          <div><div class="admin-page-title">Enquiries</div><div class="admin-page-sub">All customer enquiries submitted through the website.</div></div>
+          <button class="admin-btn" onclick="exportEnquiries()">📥 Export CSV</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table"><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Service</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enquiriesBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO TAB -->
+      <div class="admin-tab" id="tab-portfolio">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+          <div><div class="admin-page-title">Portfolio Manager</div><div class="admin-page-sub">Add, edit or remove portfolio items.</div></div>
+          <button class="admin-btn" onclick="openAddPortfolioModal()">+ Add New Item</button>
+        </div>
+        <div class="portfolio-manager-grid" id="pmGrid"></div>
+      </div>
+
+      <!-- TESTIMONIALS TAB -->
+      <div class="admin-tab" id="tab-testimonials">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+          <div><div class="admin-page-title">Testimonials</div><div class="admin-page-sub">Manage customer reviews shown on the website.</div></div>
+          <button class="admin-btn" onclick="openAddTestimonialModal()">+ Add Testimonial</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table"><thead><tr><th>Name</th><th>Location</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead><tbody id="testimonialsBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ANALYTICS TAB -->
+      <div class="admin-tab" id="tab-analytics">
+        <div class="admin-page-title">Analytics</div>
+        <div class="admin-page-sub">Website performance and enquiry trends.</div>
+        <div class="chart-bar-wrap"><div class="chart-title">Monthly Enquiries — 2024</div><div class="chart-bars" id="enquiryChart"></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="chart-bar-wrap"><div class="chart-title">Enquiries by Service</div><div id="serviceChart"></div></div>
+          <div class="chart-bar-wrap"><div class="chart-title">Website Stats</div><div id="webStats"></div></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="admin-tab" id="tab-settings">
+        <div class="admin-page-title">Settings</div>
+        <div class="admin-page-sub">Manage your business information and website content.</div>
+        <div class="settings-section">
+          <h3>Business Information</h3>
+          <div class="settings-row">
+            <div class="settings-field"><label>Business Name</label><input value="GT Interiors"></div>
+            <div class="settings-field"><label>Tagline</label><input value="Premium Interior Design, Coimbatore"></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Phone</label><input value="+91 86086 72413"></div>
+            <div class="settings-field"><label>Email</label><input value="gtinterior9699@gmail.com"></div>
+          </div>
+          <div class="settings-field"><label>Address</label><textarea>GT Interiors, Peelamedu, Coimbatore – 641 004, Tamil Nadu</textarea></div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Working Hours</label><input value="Mon–Sat: 9:00 AM – 7:00 PM"></div>
+            <div class="settings-field"><label>Years of Experience</label><input value="8+" type="text"></div>
+          </div>
+        </div>
+        <div class="settings-section" style="border-color:rgba(37,211,102,0.15);background:rgba(37,211,102,0.02);">
+          <h3 style="color:#25D366">📱 WhatsApp Automation</h3>
+          <div id="waStatusBarSettings" class="wa-status-bar">
+            <div class="wa-dot inactive" id="waSettingsDot"></div>
+            <span id="waSettingsStatus">Not configured — enter API key below to enable automatic notifications</span>
+          </div>
+          <div style="background:rgba(37,211,102,0.05);border:1px solid rgba(37,211,102,0.12);padding:1rem;margin-bottom:1rem;font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.7">
+            <strong style="color:#25D366;display:block;margin-bottom:0.5rem">🔑 How to get your FREE CallMeBot API Key:</strong>
+            1. Save this number: <strong style="color:white">+34 644 59 78 79</strong><br>
+            2. Send WhatsApp: <code style="background:rgba(255,255,255,0.06);padding:0.2rem 0.5rem">I allow callmebot to send me messages</code><br>
+            3. You'll receive your API key instantly.<br>4. Paste it below and click Save.
+          </div>
+          <div class="settings-row">
+            <div class="settings-field"><label>Owner WhatsApp Number</label><input type="text" id="settingsWaPhone" placeholder="918608672413" value="918608672413"></div>
+            <div class="settings-field"><label>CallMeBot API Key</label><input type="text" id="settingsWaApiKey" placeholder="Paste your API key here..."></div>
+          </div>
+          <div class="settings-field" style="display:flex;align-items:center;gap:0.8rem;margin-top:0">
+            <label style="margin:0;display:flex;align-items:center;gap:0.6rem;cursor:pointer">
+              <input type="checkbox" id="settingsWaEnabled" checked style="width:auto;accent-color:#25D366">
+              <span style="color:rgba(255,255,255,0.5);font-size:0.85rem">Enable automatic WhatsApp notifications on new enquiry</span>
+            </label>
+          </div>
+          <div style="display:flex;gap:0.8rem;margin-top:0.8rem">
+            <button class="admin-btn" onclick="saveWaSettings()" style="background:#25D366;color:#000">💾 Save WhatsApp Settings</button>
+            <button class="admin-btn admin-btn-outline" onclick="testWaNotification()">🧪 Send Test</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Admin Password</h3>
+          <div class="settings-row">
+            <div class="settings-field"><label>New Password</label><input type="password" placeholder="Enter new password"></div>
+            <div class="settings-field"><label>Confirm Password</label><input type="password" placeholder="Confirm new password"></div>
+          </div>
+        </div>
+        <button class="admin-btn" onclick="saveSettings()">💾 Save All Changes</button>
+      </div>
+
+      <!-- NOTIFICATIONS TAB -->
+      <div class="admin-tab" id="tab-notifications">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem">
+          <div><div class="admin-page-title">WhatsApp Notifications</div><div class="admin-page-sub">Log of all WhatsApp alerts sent to the owner.</div></div>
+          <button class="admin-btn admin-btn-outline" onclick="clearNotifLog()">🗑 Clear Log</button>
+        </div>
+        <div id="waNotifStatusBar" class="wa-status-bar" style="margin-bottom:1.5rem">
+          <div class="wa-dot inactive" id="waNotifDot"></div>
+          <span id="waNotifText">Configure API key in Settings to enable automated notifications</span>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <span class="admin-table-title">Notification Log</span>
+            <span style="color:rgba(255,255,255,0.3);font-size:0.78rem" id="notifCount">0 notifications sent</span>
+          </div>
+          <div id="notifLogBody" style="min-height:80px">
+            <div style="padding:2rem;text-align:center;color:rgba(255,255,255,0.2);font-size:0.85rem">No notifications yet. Submit an enquiry to trigger the first one.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-layout -->
+</div><!-- /adminPage -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(animRing); }
+animRing();
+document.querySelectorAll('a,button,.portfolio-item,.service-card,.t-nav-btn,.filter-btn').forEach(el => {
+  el.addEventListener('mouseenter',()=>ring.classList.add('expand'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('expand'));
+});
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1400);
+});
+
+// ── SCROLL PROGRESS ──
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / docH) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  // Nav scroll class
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+  // Active nav
+  ['hero','services','process','portfolio','whyus','testimonials','contact'].forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    if(rect.top <= 80 && rect.bottom > 80) {
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const map = {hero:'Home',services:'Services',portfolio:'Portfolio',whyus:'About',testimonials:'Reviews',contact:'Get Quote'};
+      document.querySelectorAll('.nav-links a').forEach(a => { if(a.textContent === (map[id]||'')) a.classList.add('active'); });
+    }
+  });
+});
+
+// ── FADE IN OBSERVER ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in,.fade-in-left').forEach(el => observer.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target, suffix) {
+  let start = 0;
+  const dur = 2000;
+  const step = (ts) => {
+    if(!start) start = ts;
+    const prog = Math.min((ts - start) / dur, 1);
+    const val = Math.floor(prog * target);
+    el.innerHTML = val + `<span>${suffix}</span>`;
+    if(prog < 1) requestAnimationFrame(step);
+    else el.innerHTML = target + `<span>${suffix}</span>`;
+  };
+  requestAnimationFrame(step);
+}
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      document.querySelectorAll('.stat-num[data-count]').forEach(el => {
+        const count = parseInt(el.dataset.count);
+        const suffix = el.innerHTML.includes('%') ? '%' : '+';
+        animateCounter(el, count, suffix);
+      });
+      statsObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const heroStats = document.querySelector('.hero-stats');
+if(heroStats) statsObs.observe(heroStats);
+
+// ── SCROLL TO SECTION ──
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({ behavior: 'smooth' });
+  closeMobileMenu();
+}
+
+// ── PORTFOLIO FILTER ──
+function filterPortfolio(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#portfolioGrid .portfolio-item').forEach(item => {
+    const show = cat === 'all' || item.dataset.cat === cat;
+    item.style.display = show ? '' : 'none';
+    if(show){ item.style.animation='none'; requestAnimationFrame(()=>{ item.style.animation=''; }); }
+  });
+}
+
+// ── LIGHTBOX ──
+function openLightbox(src, title, sub) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxTitle').textContent = title;
+  document.getElementById('lightboxSub').textContent = sub;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if(!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightbox({target:document.getElementById('lightbox')}); });
+
+// ── TESTIMONIALS CAROUSEL ──
+let carouselPos = 0;
+function getCardsVisible() {
+  if(window.innerWidth <= 560) return 1;
+  if(window.innerWidth <= 900) return 2;
+  return 3;
+}
+function moveCarousel(dir) {
+  const track = document.getElementById('testimonialsTrack');
+  const cards = track.querySelectorAll('.testimonial-card');
+  const visible = getCardsVisible();
+  const maxPos = cards.length - visible;
+  carouselPos = Math.max(0, Math.min(maxPos, carouselPos + dir));
+  const cardWidth = cards[0].offsetWidth + 24;
+  track.style.transform = `translateX(-${carouselPos * cardWidth}px)`;
+}
+let autoPlay = setInterval(() => moveCarousel(1), 4500);
+document.getElementById('testimonialsTrack').parentElement.addEventListener('mouseenter', () => clearInterval(autoPlay));
+document.getElementById('testimonialsTrack').parentElement.addEventListener('mouseleave', () => { autoPlay = setInterval(() => moveCarousel(1), 4500); });
+
+// ── MOBILE MENU ──
+let mobileMenuOpen = false;
+function toggleMobileMenu() {
+  mobileMenuOpen = !mobileMenuOpen;
+  let mob = document.getElementById('mobileMenu');
+  if(mobileMenuOpen) {
+    if(!mob) {
+      mob = document.createElement('div');
+      mob.id = 'mobileMenu';
+      mob.style.cssText = 'position:fixed;top:72px;left:0;right:0;background:rgba(10,9,6,0.98);backdrop-filter:blur(20px);z-index:999;padding:1rem 5%;border-top:1px solid rgba(201,168,76,0.15);';
+      mob.innerHTML = [['Home','hero'],['Services','services'],['Portfolio','portfolio'],['About','whyus'],['Reviews','testimonials'],['Get Quote','contact']].map(([l,id]) =>
+        `<a onclick="scrollToSection('${id}')" style="display:block;padding:0.9rem 0;color:rgba(255,255,255,0.7);font-size:0.9rem;font-weight:500;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;transition:color 0.3s;letter-spacing:1px;text-transform:uppercase">${l}</a>`
+      ).join('');
+      document.body.appendChild(mob);
+    }
+    mob.style.display = 'block';
+  } else {
+    closeMobileMenu();
+  }
+}
+function closeMobileMenu() {
+  const mob = document.getElementById('mobileMenu');
+  if(mob) mob.style.display = 'none';
+  mobileMenuOpen = false;
+}
+
+// ── ADMIN SECRET SHORTCUT ──
+let keySeq = '';
+document.addEventListener('keydown', e => {
+  keySeq += e.key;
+  if(keySeq.length > 10) keySeq = keySeq.slice(-10);
+  if(keySeq.includes('admin')) { document.getElementById('adminFab').style.display='flex'; showAdminLogin(); keySeq=''; }
+});
+
+// ── WHATSAPP CONFIG ──
+const WA_CONFIG = {
+  ownerPhone: '918608672413',
+  apiKey: localStorage.getItem('gt_wa_apikey') || '',
+  enabled: localStorage.getItem('gt_wa_enabled') !== 'false',
+};
+let notificationLog = [];
+
+function showToast(title, msg, type='default') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = `<div class="toast-title">${title}</div><div class="toast-msg">${msg}</div>`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.animation='toastIn 0.4s ease reverse'; setTimeout(()=>t.remove(),400); }, 4500);
+}
+
+async function sendWhatsAppNotification(enquiry) {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const dateStr = now.toLocaleDateString('en-IN');
+  const message = `🏠 *NEW GT INTERIORS ENQUIRY*\n\n👤 *Name:* ${enquiry.name}\n📞 *Phone:* ${enquiry.phone}\n✉️ *Email:* ${enquiry.email||'Not provided'}\n🛋️ *Service:* ${enquiry.service}\n💬 *Message:* ${enquiry.msg||'No message'}\n\n📅 ${dateStr} at ${timeStr}\n🔗 Reply directly to follow up!`;
+  const encoded = encodeURIComponent(message);
+  if(WA_CONFIG.apiKey && WA_CONFIG.enabled) {
+    try {
+      await fetch(`https://api.callmebot.com/whatsapp.php?phone=${WA_CONFIG.ownerPhone}&text=${encoded}&apikey=${WA_CONFIG.apiKey}`,{mode:'no-cors'});
+      notificationLog.unshift({id:Date.now(),type:'wa',name:enquiry.name,service:enquiry.service,method:'CallMeBot API',time:timeStr+', '+dateStr,status:'sent'});
+      showToast('📱 WhatsApp Sent!','Owner notified via WhatsApp for '+enquiry.name,'success');
+      return true;
+    } catch(e){ console.warn(e); }
+  }
+  notificationLog.unshift({id:Date.now(),type:'wa',name:enquiry.name,service:enquiry.service,method:'wa.me Link',time:timeStr+', '+dateStr,status:'manual'});
+  const waWin = window.open(`https://wa.me/${WA_CONFIG.ownerPhone}?text=${encoded}`,'_blank');
+  if(waWin) showToast('📱 WhatsApp Ready','WhatsApp opened with enquiry details pre-filled.','default');
+  else showToast('⚠️ Popup Blocked','Allow popups or set CallMeBot API key in Admin Settings.','error');
+  return false;
+}
+
+// ── CONTACT FORM ──
+let enquiries = [
+  {id:1,name:'Lakshmi Narayanan',phone:'98431 56789',email:'lakshmi@gmail.com',service:'Modular Kitchen',msg:'Need full kitchen remodel for 3BHK flat.',status:'new',date:'2024-02-20'},
+  {id:2,name:'Vijay Shankar',phone:'99401 23456',email:'vijay.s@yahoo.com',service:'Wardrobe',msg:'4-door wardrobe with mirror.',status:'pending',date:'2024-02-19'},
+  {id:3,name:'Meena Devi',phone:'94876 54321',email:'meena.d@gmail.com',service:'Full Home Interior',msg:'Complete 2BHK interior.',status:'new',date:'2024-02-20'},
+  {id:4,name:'Karthik Raja',phone:'97890 11234',email:'karthik.r@gmail.com',service:'TV Unit',msg:'Wall-mounted TV panel.',status:'done',date:'2024-02-17'},
+  {id:5,name:'Suba Lakshmi',phone:'96321 78900',email:'suba@hotmail.com',service:'Bedroom Interior',msg:'Kids room furniture.',status:'new',date:'2024-02-20'},
+];
+
+async function submitContactForm() {
+  const fname=document.getElementById('fname').value.trim();
+  const lname=document.getElementById('lname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const email=document.getElementById('femail').value.trim();
+  const service=document.getElementById('fservice').value;
+  const msg=document.getElementById('fmsg').value.trim();
+  let valid=true;
+  ['fname','fphone','fservice'].forEach(id => {
+    const el=document.getElementById(id);
+    el.classList.remove('error');
+    el.parentNode.querySelector('.field-error')?.remove();
+  });
+  if(!fname){const el=document.getElementById('fname');el.classList.add('error');const e=document.createElement('span');e.className='field-error';e.textContent='First name is required';el.parentNode.appendChild(e);valid=false;}
+  if(!phone){const el=document.getElementById('fphone');el.classList.add('error');const e=document.createElement('span');e.className='field-error';e.textContent='Phone number is required';el.parentNode.appendChild(e);valid=false;}
+  if(!service){const el=document.getElementById('fservice');el.classList.add('error');const e=document.createElement('span');e.className='field-error';e.textContent='Please select a service';el.parentNode.appendChild(e);valid=false;}
+  if(!valid) return;
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true; btn.classList.add('btn-loading');
+  document.getElementById('btnText').textContent='Sending...';
+  const fullName=fname+(lname?' '+lname:'');
+  const newEnquiry={id:enquiries.length+1,name:fullName,phone,email,service,msg,status:'new',date:new Date().toISOString().split('T')[0]};
+  enquiries.push(newEnquiry);
+  await sendWhatsAppNotification(newEnquiry);
+  document.getElementById('enquiryBadge').textContent=enquiries.filter(e=>e.status==='new').length;
+  btn.disabled=false; btn.classList.remove('btn-loading');
+  document.getElementById('btnText').textContent='Send My Request →';
+  document.getElementById('formSuccess').style.display='block';
+  ['fname','lname','fphone','femail','fmsg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fservice').value='';
+  setTimeout(()=>document.getElementById('formSuccess').style.display='none',6000);
+}
+
+// ── ADMIN ──
+function showAdminLogin(){ document.getElementById('adminLoginOverlay').style.display='block'; }
+function hideAdminLogin(){ document.getElementById('adminLoginOverlay').style.display='none'; }
+function doLogin(){
+  const u=document.getElementById('adminUser').value;
+  const p=document.getElementById('adminPass').value;
+  if(u==='admin'&&(p==='gt2024'||p==='yOGESH@2003')){
+    document.getElementById('adminLoginOverlay').style.display='none';
+    document.getElementById('adminPage').classList.add('visible');
+    renderDashboard();
+  } else { alert('Invalid credentials. Demo: admin / gt2024'); }
+}
+function closeAdmin(){ document.getElementById('adminPage').classList.remove('visible'); }
+
+function switchTab(tab,el){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(el) el.classList.add('active');
+  renderTab(tab);
+}
+
+let portfolioItems=[
+  {id:1,title:'Modular Kitchen',cat:'kitchen',img:'img1.jpeg'},
+  {id:2,title:'Premium Kitchen',cat:'kitchen',img:'img4.jpeg'},
+  {id:3,title:'Bold Yellow Kitchen',cat:'kitchen',img:'img8.jpeg'},
+  {id:4,title:'Bedroom Wardrobe',cat:'wardrobe',img:'img2.jpeg'},
+  {id:5,title:'Sliding Wardrobe',cat:'wardrobe',img:'img5.jpeg'},
+  {id:6,title:'Marble Wardrobe',cat:'wardrobe',img:'img7.jpeg'},
+  {id:7,title:'TV Entertainment Unit',cat:'tv',img:'img3.jpeg'},
+  {id:8,title:'Living Room Panel',cat:'tv',img:'img6.jpeg'},
+  {id:9,title:'Luxury TV Wall',cat:'tv',img:'img9.jpeg'},
+];
+
+let testimonialsData=[
+  {id:1,name:'Ramesh Kumar',location:'Peelamedu',rating:5,text:'GT Interiors transformed our kitchen beyond expectations. Quality is top-notch.',active:true},
+  {id:2,name:'Priya Suresh',location:'Saravanampatti',rating:5,text:'Entire 3BHK done by GT Interiors. Delivered on time and exactly as designed.',active:true},
+  {id:3,name:'Anand Krishnan',location:'Vadavalli',rating:5,text:'The marble finish wardrobe is absolutely stunning. Professional and honest pricing.',active:true},
+];
+
+function renderDashboard(){
+  document.getElementById('totalEnquiries').textContent=enquiries.length;
+  document.getElementById('portfolioCount').textContent=portfolioItems.length;
+  const recent=enquiries.slice(-5).reverse();
+  document.getElementById('recentEnquiries').innerHTML=recent.map(e=>`<tr><td>${e.name}</td><td>${e.service}</td><td>${e.date}</td><td><span class="badge badge-${e.status}">${e.status}</span></td></tr>`).join('');
+}
+
+function renderEnquiries(){
+  document.getElementById('enquiriesBody').innerHTML=enquiries.map(e=>`
+    <tr><td>${e.name}</td><td>${e.phone}</td><td>${e.email||'—'}</td><td>${e.service}</td>
+    <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.msg||'—'}</td>
+    <td><span class="badge badge-${e.status}">${e.status}</span></td>
+    <td style="display:flex;gap:0.4rem;flex-wrap:wrap">
+      <select onchange="changeStatus(${e.id},this.value)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);padding:0.2rem 0.4rem;font-size:0.75rem;border-radius:2px">
+        <option value="new" ${e.status==='new'?'selected':''}>New</option>
+        <option value="pending" ${e.status==='pending'?'selected':''}>Pending</option>
+        <option value="done" ${e.status==='done'?'selected':''}>Done</option>
+        <option value="closed" ${e.status==='closed'?'selected':''}>Closed</option>
+      </select>
+      <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="deleteEnquiry(${e.id})">Del</button>
+    </td></tr>`).join('');
+}
+
+function changeStatus(id,status){ const e=enquiries.find(x=>x.id===id); if(e){e.status=status;renderEnquiries();renderDashboard();} }
+function deleteEnquiry(id){ if(confirm('Delete enquiry?')){ enquiries=enquiries.filter(x=>x.id!==id); renderEnquiries(); renderDashboard(); } }
+
+function exportEnquiries(){
+  const csv=['Name,Phone,Email,Service,Message,Status,Date',...enquiries.map(e=>`"${e.name}","${e.phone}","${e.email||''}","${e.service}","${(e.msg||'').replace(/"/g,'')}","${e.status}","${e.date}"`)].join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='gt-enquiries.csv'; a.click();
+}
+
+function renderPortfolioManager(){
+  document.getElementById('pmGrid').innerHTML=portfolioItems.map(item=>`
+    <div class="pm-item">
+      <img src="${item.img}" alt="${item.title}" onerror="this.style.background='#252017';this.style.height='120px'">
+      <div class="pm-item-info"><div class="pm-item-title">${item.title}</div><div class="pm-item-cat">${item.cat}</div></div>
+      <div class="pm-item-actions">
+        <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="deletePortfolioItem(${item.id})">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+function deletePortfolioItem(id){ if(confirm('Remove portfolio item?')){ portfolioItems=portfolioItems.filter(x=>x.id!==id); renderPortfolioManager(); document.getElementById('portfolioCount').textContent=portfolioItems.length; } }
+
+function openAddPortfolioModal(){
+  document.getElementById('modalContent').innerHTML=`
+    <h2>Add Portfolio Item</h2><p>Add a new project to the portfolio gallery.</p>
+    <div class="settings-field"><label>Title</label><input id="pTitle" placeholder="Modular Kitchen" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:0.7rem 1rem;color:white;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:0.8rem;display:block"></div>
+    <div class="settings-field"><label>Category</label>
+      <select id="pCat" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:0.7rem 1rem;color:white;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:0.8rem;display:block">
+        <option value="kitchen">Kitchen</option><option value="wardrobe">Wardrobe</option><option value="tv">TV Unit</option>
+      </select>
+    </div>
+    <div class="settings-field"><label>Image filename / URL</label><input id="pImg" placeholder="img10.jpeg" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:0.7rem 1rem;color:white;font-family:'DM Sans',sans-serif;outline:none;display:block"></div>
+    <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
+      <button class="admin-btn" onclick="addPortfolioItem()">Add Item</button>
+      <button class="admin-btn admin-btn-outline" onclick="closeModal()">Cancel</button>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function addPortfolioItem(){
+  const title=document.getElementById('pTitle').value;
+  const cat=document.getElementById('pCat').value;
+  const img=document.getElementById('pImg').value;
+  if(!title){alert('Title is required.');return;}
+  portfolioItems.push({id:Date.now(),title,cat,img});
+  closeModal(); renderPortfolioManager();
+  document.getElementById('portfolioCount').textContent=portfolioItems.length;
+}
+
+function renderTestimonialsTable(){
+  document.getElementById('testimonialsBody').innerHTML=testimonialsData.map(t=>`
+    <tr><td>${t.name}</td><td>${t.location}</td><td>${'★'.repeat(t.rating)}</td>
+    <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.text}</td>
+    <td><span class="badge ${t.active?'badge-done':'badge-closed'}">${t.active?'Active':'Hidden'}</span></td>
+    <td style="display:flex;gap:0.4rem">
+      <button class="admin-btn admin-btn-sm admin-btn-outline" onclick="toggleTestimonial(${t.id})">${t.active?'Hide':'Show'}</button>
+      <button class="admin-btn admin-btn-sm admin-btn-danger" onclick="deleteTestimonial(${t.id})">Del</button>
+    </td></tr>`).join('');
+}
+function toggleTestimonial(id){ const t=testimonialsData.find(x=>x.id===id); t.active=!t.active; renderTestimonialsTable(); }
+function deleteTestimonial(id){ if(confirm('Delete testimonial?')){ testimonialsData=testimonialsData.filter(x=>x.id!==id); renderTestimonialsTable(); } }
+
+function openAddTestimonialModal(){
+  document.getElementById('modalContent').innerHTML=`
+    <h2>Add Testimonial</h2><p>Add a new customer review.</p>
+    <div class="settings-field"><label>Customer Name</label><input id="tName" placeholder="Rajesh Kumar" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:0.7rem 1rem;color:white;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:0.8rem;display:block"></div>
+    <div class="settings-field"><label>Location</label><input id="tLoc" placeholder="Peelamedu, Coimbatore" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:0.7rem 1rem;color:white;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:0.8rem;display:block"></div>
+    <div class="settings-field"><label>Review</label><textarea id="tText" placeholder="Write the review here..." style="width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:0.7rem 1rem;color:white;font-family:'DM Sans',sans-serif;outline:none;min-height:80px;resize:vertical"></textarea></div>
+    <div style="margin-top:1.2rem;display:flex;gap:0.8rem">
+      <button class="admin-btn" onclick="addTestimonial()">Add Review</button>
+      <button class="admin-btn admin-btn-outline" onclick="closeModal()">Cancel</button>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function addTestimonial(){
+  const name=document.getElementById('tName').value;
+  const loc=document.getElementById('tLoc').value;
+  const text=document.getElementById('tText').value;
+  if(!name||!text){alert('Name and review are required.');return;}
+  testimonialsData.push({id:Date.now(),name,location:loc,rating:5,text,active:true});
+  closeModal(); renderTestimonialsTable();
+}
+
+function renderAnalytics(){
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const data=[8,12,7,15,10,18,14,20,11,16,22,12];
+  const max=Math.max(...data);
+  document.getElementById('enquiryChart').innerHTML=data.map((v,i)=>`
+    <div class="chart-bar-item">
+      <span style="color:rgba(255,255,255,0.4);font-size:0.68rem">${v}</span>
+      <div class="chart-bar" style="height:${(v/max*100)}%"></div>
+      <span class="chart-bar-label">${months[i]}</span>
+    </div>`).join('');
+  document.getElementById('serviceChart').innerHTML=[{name:'Kitchen',pct:35},{name:'Wardrobe',pct:28},{name:'Full Home',pct:22},{name:'TV Unit',pct:15}].map(s=>`
+    <div style="margin-bottom:0.8rem">
+      <div style="display:flex;justify-content:space-between;color:rgba(255,255,255,0.5);font-size:0.8rem;margin-bottom:0.3rem"><span>${s.name}</span><span>${s.pct}%</span></div>
+      <div style="background:rgba(255,255,255,0.05);height:5px"><div style="width:${s.pct}%;height:100%;background:var(--gold)"></div></div>
+    </div>`).join('');
+  document.getElementById('webStats').innerHTML=`<div style="display:flex;flex-direction:column;gap:0.8rem">${[['Page Views (Month)','1,284'],['Unique Visitors','847'],['Avg. Session','3m 42s'],['Bounce Rate','38%'],['Quote Requests','124']].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding-bottom:0.6rem;border-bottom:1px solid rgba(255,255,255,0.04)"><span style="color:rgba(255,255,255,0.35);font-size:0.82rem">${k}</span><span style="color:var(--white);font-weight:600;font-size:0.88rem">${v}</span></div>`).join('')}</div>`;
+}
+
+function renderTab(tab){
+  if(tab==='dashboard') renderDashboard();
+  if(tab==='enquiries') renderEnquiries();
+  if(tab==='portfolio') renderPortfolioManager();
+  if(tab==='testimonials') renderTestimonialsTable();
+  if(tab==='analytics') renderAnalytics();
+  if(tab==='notifications'){ renderNotifLog(); updateWaStatusUI(); }
+  if(tab==='settings'){ updateWaStatusUI(); loadWaSettingsIntoForm(); }
+}
+
+function saveSettings(){ showToast('✅ Settings Saved','Business information updated successfully.','success'); }
+
+function saveWaSettings(){
+  const phone=document.getElementById('settingsWaPhone').value.trim();
+  const apiKey=document.getElementById('settingsWaApiKey').value.trim();
+  const enabled=document.getElementById('settingsWaEnabled').checked;
+  WA_CONFIG.ownerPhone=phone||WA_CONFIG.ownerPhone;
+  WA_CONFIG.apiKey=apiKey; WA_CONFIG.enabled=enabled;
+  localStorage.setItem('gt_wa_apikey',apiKey);
+  localStorage.setItem('gt_wa_enabled',enabled);
+  localStorage.setItem('gt_wa_phone',phone);
+  updateWaStatusUI();
+  showToast('📱 WhatsApp Settings Saved',apiKey?'Automated notifications are now ACTIVE!':'API key not set — wa.me fallback will be used.',apiKey?'success':'default');
+}
+
+function loadWaSettingsIntoForm(){
+  const k=document.getElementById('settingsWaApiKey');
+  const p=document.getElementById('settingsWaPhone');
+  const e=document.getElementById('settingsWaEnabled');
+  if(k) k.value=WA_CONFIG.apiKey||'';
+  if(p) p.value=WA_CONFIG.ownerPhone||'918608672413';
+  if(e) e.checked=WA_CONFIG.enabled;
+}
+
+function updateWaStatusUI(){
+  const active=WA_CONFIG.apiKey&&WA_CONFIG.enabled;
+  ['waSettingsDot','waNotifDot'].forEach(id=>{ const d=document.getElementById(id); if(d){ if(active)d.classList.remove('inactive'); else d.classList.add('inactive'); } });
+  const ss=document.getElementById('waSettingsStatus'); if(ss) ss.textContent=active?'✅ Active — Notifications will be sent automatically via CallMeBot':WA_CONFIG.apiKey?'Disabled — Toggle checkbox to enable':'Not configured — enter API key below to enable';
+  const nt=document.getElementById('waNotifText'); if(nt) nt.textContent=active?'✅ Automated — All new enquiries trigger instant WhatsApp alerts':'Configure API key in Settings → WhatsApp Automation to enable automated notifications';
+}
+
+async function testWaNotification(){
+  showToast('🧪 Sending Test...','Firing test WhatsApp notification now','default');
+  await sendWhatsAppNotification({name:'TEST USER',phone:'+91 00000 00000',email:'test@gtinteriors.in',service:'Test Notification',msg:'🧪 This is a test from GT Interiors Admin Dashboard.'});
+  renderNotifLog();
+}
+
+function renderNotifLog(){
+  const c=document.getElementById('notifLogBody');
+  if(!c) return;
+  document.getElementById('notifBadge').textContent=notificationLog.length;
+  document.getElementById('notifCount').textContent=notificationLog.length+' notification'+(notificationLog.length!==1?'s':'')+' sent';
+  if(!notificationLog.length){ c.innerHTML='<div style="padding:2rem;text-align:center;color:rgba(255,255,255,0.2);font-size:0.85rem">No notifications yet. Submit an enquiry to trigger the first one.</div>'; return; }
+  c.innerHTML=notificationLog.map(n=>`
+    <div class="notif-log-item">
+      <div class="notif-log-icon ${n.status==='sent'?'wa':'fail'}">${n.status==='sent'?'✅':n.status==='manual'?'📤':'❌'}</div>
+      <div class="notif-log-info">
+        <div class="notif-log-title"><strong>${n.name}</strong> — ${n.service}<span style="margin-left:0.8rem;background:${n.status==='sent'?'rgba(37,211,102,0.12)':n.status==='manual'?'rgba(201,168,76,0.12)':'rgba(229,57,53,0.12)'};color:${n.status==='sent'?'#25D366':n.status==='manual'?'#C9A84C':'#E53935'};padding:0.15rem 0.5rem;font-size:0.68rem">${n.method}</span></div>
+        <div class="notif-log-time">🕐 ${n.time}</div>
+      </div>
+    </div>`).join('');
+}
+
+function clearNotifLog(){ if(confirm('Clear all notification logs?')){ notificationLog=[]; renderNotifLog(); } }
+
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+
+// Load WA config from storage on init
+(function(){
+  const k=localStorage.getItem('gt_wa_apikey');
+  const p=localStorage.getItem('gt_wa_phone');
+  const en=localStorage.getItem('gt_wa_enabled');
+  if(k) WA_CONFIG.apiKey=k;
+  if(p) WA_CONFIG.ownerPhone=p;
+  if(en!==null) WA_CONFIG.enabled=en!=='false';
+})();
+
+function initMap() {
+    const location = { lat: 11.0168, lng: 76.9558 }; // Example: Coimbatore
+    
+    const map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 14,
+        center: location,
+    });
+
+    const marker = new google.maps.Marker({
+        position: location,
+        map: map,
+        title: "GT Interiors"
+    });
+}
+
+window.onload = initMap;
+</script>
+</body>
+</html>
